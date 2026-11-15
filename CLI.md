@@ -54,8 +54,9 @@ Ordinary JSON has this shape:
 {"brightness_percent":60,"mode":"manual"}
 ```
 
-The percentage is the integer average of representable logical brightness across
-enabled devices, using cached values. It is not a fresh hardware measurement.
+The percentage is the integer average of retained logical targets across enabled
+devices, using cached values. Devices without a retained target use their
+inverse-mapped hardware value. It is not a fresh hardware measurement.
 An empty managed set reports 0. See [[Brightness-and-calibration]] for the
 meaning of requested, hardware, readback, and actual values.
 

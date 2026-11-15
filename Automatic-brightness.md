@@ -2,7 +2,9 @@
 
 The daemon starts in auto mode. Brightness follows a time-based schedule; no
 ambient-light sensor, physical luminance calibration, or room-light measurement
-is involved. Defaults are logical 10–100%, transformed by global/per-device calibration.
+is involved. Defaults are logical 5–100%, transformed by global/per-device calibration.
+With the default exponent 2.0 and hardware bounds, logical 5% maps to 0.25% of
+the hardware control range before rounding to supported steps.
 
 ## Clock schedule
 

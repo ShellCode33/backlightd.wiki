@@ -20,7 +20,7 @@ support. A valid reload can therefore still encounter a separate hardware error.
 | Key | Default | Meaning |
 |---|---|---|
 | `schedule` | `"solar"` | `"solar"` with clock fallback, or always `"clock"` |
-| `minimum_percent` | `10` | Minimum automatic logical brightness, at least 1 |
+| `minimum_percent` | `5` | Minimum automatic logical brightness, at least 1 |
 | `maximum_percent` | `100` | Maximum automatic logical brightness, at most 100 |
 | `transition_duration` | `"4h"` | Duration of each morning/evening ramp |
 | `morning` | `"06:00"` | Morning clock anchor in local `HH:MM` time |
@@ -37,10 +37,10 @@ See [[Automatic-brightness]] for solar fallback, overnight schedules, and DST.
 |---|---|---|
 | `minimum_percent` | `0` | Hardware-control percentage corresponding to logical 0 |
 | `maximum_percent` | `100` | Hardware-control percentage corresponding to logical 100 |
-| `exponent` | `1.0` | Optional percentage curve; finite, from 0.1 through 10 |
+| `exponent` | `2.0` | Percentage curve; finite, from 0.1 through 10 |
 
 The minimum must be strictly below the maximum, which cannot exceed 100. These
-settings affect manual and automatic brightness. The default mapping is linear.
+settings affect manual and automatic brightness. The default exponent is 2.0; set it to 1.0 for a linear mapping.
 See [[Brightness-and-calibration]] before choosing a curve or narrowing the range.
 
 ## `[[devices]]`

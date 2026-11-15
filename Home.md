@@ -21,8 +21,8 @@ backlightctl --auto
 backlightctl --devices
 ```
 
-New installations use a linear brightness scale and automatic logical targets
-between 10% and 100%. With no configured location, morning/evening ramps start at
+New installations use a power curve with exponent 2.0 and automatic logical
+targets between 5% and 100%. With no configured location, morning/evening ramps start at
 06:00 and 18:00 local time and last four hours each. IP geolocation is disabled
 by default. There is no ambient-light sensor integration.
 
