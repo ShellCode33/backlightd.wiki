@@ -68,7 +68,11 @@ with brightness, auto, power, or hotplug-notification commands; `--refresh` is a
 
 `--refresh` (`-r`) performs full discovery and waits for completion. It can precede
 a relative brightness command when an external control change should be reread
-first. Discovery is also automatic; regular status does not itself discover devices.
+first. Other clients can keep adjusting known devices while background enumeration
+runs. Brightness probes and writes still serialize on the controller, so an
+individual hardware operation can cause a short delay. Startup and error recovery
+remain synchronous. Discovery is also automatic; regular status does not itself
+discover devices.
 
 `--notify-hotplug` is for the installed udev rule. It queues a debounced notification,
 returns without waiting for discovery, and prints no status. Do not use it as a
